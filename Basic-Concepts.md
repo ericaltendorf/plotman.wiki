@@ -1,0 +1,1 @@
+[what are the plotman tools and mode of operation -- plotting, archiving, interactive mode, command line tools ...]
