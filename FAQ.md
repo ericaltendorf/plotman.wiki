@@ -2,6 +2,6 @@
 
 The configuration is only parsed as a plotman command is launched. So if you are running `plotman interactive` when you change the config file, you'll have to `q` to quit and re-run `plotman interactive` to reflect any changes
 
-## Can I pause plot creation when running `plotman interactive`
+## Can I pause plot creation when running `plotman interactive`?
 
 Yes, press `p` to toggle active plot launching.  Other key commands are `a` to toggle archiving actions (if configured) and `q` to quit.
