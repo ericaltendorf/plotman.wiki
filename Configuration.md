@@ -1,0 +1,1 @@
+[details of the config file, how to set up directories on your machine]
