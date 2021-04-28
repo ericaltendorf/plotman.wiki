@@ -15,7 +15,7 @@ Plotman assumes that a functioning Chia installation is present on the system.
 ```
 The default configuration file used as a starting point is located [here](https://github.com/ericaltendorf/plotman/blob/main/src/plotman/resources/plotman.yaml).
 
-That's it! You can now run Plotman by typing `plotman version` to verify its version. Run `plotman --help` to learn about the available commands.
+That's it! You can now run Plotman by typing `plotman version` to verify its version. Run `plotman --help` to learn about the available commands. `plotman plot` will start plotting...but read `plotman --help` first.
 
 ### Development note:
 If you are forking Plotman, simply replace the installation step with pip install --editable .[dev] from the project root directory to install your version of plotman with test and development extras.
