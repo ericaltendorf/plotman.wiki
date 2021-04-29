@@ -18,4 +18,4 @@ The default configuration file used as a starting point is located [here](https:
 That's it! You can now run Plotman by typing `plotman version` to verify its version. Run `plotman --help` to learn about the available commands. `plotman plot` will start plotting...but read `plotman --help` first.
 
 ### Development note:
-If you are forking Plotman, simply replace the installation step with pip install --editable .[dev] from the project root directory to install your version of plotman with test and development extras.
+If you are forking Plotman, simply replace the installation step with `pip install --editable .[dev]` from the project root directory to install your version of plotman with test and development extras.
