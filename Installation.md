@@ -2,7 +2,7 @@
 
 Plotman assumes that a functioning Chia installation is present on the system. 
 
-1. Activate your chia environment by typing `source /path/to/your/chia/install/activate.` or if you followed the default [Chia Install instructions](https://github.com/Chia-Network/chia-blockchain/wiki/INSTALL), go to `/home/[user]/chia-blockchain` and enter `. ./activate` in your terminal.
+1. Activate your chia environment by typing `source /path/to/your/chia/install/activate` or if you followed the default [Chia Install instructions](https://github.com/Chia-Network/chia-blockchain/wiki/INSTALL), go to `/home/[user]/chia-blockchain` and enter `. ./activate` in your terminal.
 
 2. Then, install Plotman using the following command:
  ```bash
