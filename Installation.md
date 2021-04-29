@@ -6,12 +6,12 @@ Plotman assumes that a functioning Chia installation is present on the system.
 
 2. Then, install Plotman using the following command:
  ```bash
-> pip install --force-reinstall git+https://github.com/ericaltendorf/plotman@main`
+> pip install --force-reinstall git+https://github.com/ericaltendorf/plotman@main
 ```
 
 3. Plotman will look for plotman.yaml within your computer at an OS-based default location. To create a default plotman.yaml and display its location, run the following command:
 ```bash
-> plotman config generate`
+> plotman config generate
 ```
 The default configuration file used as a starting point is located [here](https://github.com/ericaltendorf/plotman/blob/main/src/plotman/resources/plotman.yaml).
 
