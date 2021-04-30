@@ -6,6 +6,6 @@ The configuration is only parsed as a plotman command is launched. So if you are
 
 Yes, press `p` to toggle active plot launching.  Other key commands are `a` to toggle archiving actions (if configured) and `q` to quit.
 
-## What happens to my existing plotting processes if I quit `plotman interactive` or  `plotman plot` ?
+## What happens to my running plotting jobs if I quit `plotman interactive` or  `plotman plot` ?
 
 Nothing, the existing plotting processes will continue.  Plotman is NOT plotting itself, it is simply triggering background `chia plots create` processes and monitoring them via the log files.  If you quit plotman, no new jobs will be triggered but running ones will continue.
