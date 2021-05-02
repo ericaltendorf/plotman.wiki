@@ -1,11 +1,23 @@
-## I've changed something in the config.yml but plotman isn't honoring my changes
+## How do you reload the plotman config file?
 
-The configuration is only parsed as a plotman command is launched. So if you are running `plotman interactive` when you change the config file, you'll have to `q` to quit and re-run `plotman interactive` to reflect any changes
+The configuration is parsed as a plotman command is launched. So if you are running `plotman interactive` when you change the config file, you'll have to `q` to quit and re-run `plotman interactive` to reflect any changes.
 
-## Can I pause plot creation when running `plotman interactive`?
+## Can I pause plot job creation when running `plotman interactive`?
 
 Yes, press `p` to toggle active plot launching.  Other key commands are `a` to toggle archiving actions (if configured) and `q` to quit.
 
-## What happens to my running plotting jobs if I quit `plotman interactive` or  `plotman plot` ?
+## What happens to my running plotting jobs if I quit `plotman interactive` or `plotman plot` ?
 
 Nothing, the existing plotting processes will continue.  Plotman is NOT plotting itself, it is simply triggering background `chia plots create` processes and monitoring them via the log files.  If you quit plotman, no new jobs will be triggered but running ones will continue. Plotman is stateless, i.e., if you restart it it will detect running jobs and continue following the settings in `plotman.yaml`.
+
+## Can I restart suspended plot jobs after a reboot?
+
+No.  The Chia plotter does not support this.  Plotman's "suspend" function is only a thin wrapper around the general operating system process-suspend functionality.  It is useful if you want to pause plotting processes (e.g., to clear up some disk space, temporarily reduce CPU or power consumption, etc.).
+
+## Why are my phase-1 plot jobs in state `SLP`?
+
+Plotman reports process state from the operating system via [psutil process status](https://psutil.readthedocs.io/en/latest/#process-status-constants).  The process state has nothing to do with Plotman, but is a negotiation between the Chia plotter process and your kernel.  Empirically many people observe phase 1 of plotting to spend a lot of time in sleep state, so this appears to be normal, but we have not investigated enough to explain why.
+
+## Why is Plotman showing authentication errors?
+
+If you're using the archive functionality, Plotman will in the background attempt to connect to your remote archive destination to get free-space statistics and to transfer files.  For this to work, you need to set up ssh keys and rsyncd.  Without those set up, you'll see errors.
