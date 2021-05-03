@@ -47,6 +47,13 @@ port = 12000                            # don't change this, plotman (as of vers
 
 4) If you automatically want the daemon to start after a reboot type: `sudo systemctl enable rsync` 
 
+#### Clarification about 'path' variable in rsyncd.conf
+
+The `path` variable represents a path where all your storage drives are mount. 
+So in our example in `/mnt` we have two drives mounted, namely `plots1` and `plots2`. 
+
+If you only have a single drive mounted (e.g. `/media/username/plots`) your path should be `/media/username`
+
 ### SSH configuration
 Make sure you configure ssh in a way that you can connect from your **Plotter** without having to use a password or keyfile passphrase.
 
@@ -60,7 +67,7 @@ Update the archive section of your `plotman.yaml` ([Default Configuration File](
 ```
 archive:
         rsyncd_module: chia               # Module name specified in the Plot Storage's rsyncd.conf
-        rsyncd_path: /mnt                 # Path where your storage drives are mounted      
+        rsyncd_path: /mnt                 # Path where your storage drives are mounted (same as in rsyncd.conf)
         rsyncd_bwlimit: 100000            # Bandwidth limit in KB/s
         rsyncd_host: plot.storage.ip      # IP address or hostname of your Plot Storage
         rsyncd_user: username             # Username that can ssh into your Plot Storage
