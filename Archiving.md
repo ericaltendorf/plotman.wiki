@@ -88,6 +88,21 @@ The command above should give you a list of all the mounted drives of your **Plo
 2) Enter the following on your **Plotter**: `rsync -P testfile.test rsync://username@plot.storage.ip:12000/chia/plots1`
 3) Check your **Plot Storage** and make sure testfile.test exists in `/mnt/plots1` 
 
+## Manually run plotman's rsync command
+If both of the tests above pass but archiving still doesn't work, you can look at the rsync output in your console. 
+
+1) Start `plotman interactive` 
+2) Locate the rsync line in the Log section at the bottom of the screen, e.g.:
+
+> 05-03 08:37:46 Starting archive: rsync --bwlimit=80000 --remove-source-files -P /mnt/dst1/plot-k32-2021-05-03-01-50-b4271f88a74b36b516c242151e00fdda20e3f31ce1f8624465bf05a195009ecd.plot rsync://username@plot.storage.ip:12000/chia/plots2
+
+3) Copy the part after `05-03 08:37:46 Starting archive: `. In our example that would be:
+
+```
+rsync --bwlimit=80000 --remove-source-files -P /mnt/plots1/plot-k32-2021-05-03-01-50-b4271f88a74b36b516c242151e00fdda20e3f31ce1f8624465bf05a195009ecd.plot rsync://username@plot.storage.ip:12000/chia/plots2
+```
+
+4) Run the command in your terminal and use the output for finding any errors you may have in your configuration.
 
 # Disable archiving in plotman
 In order to disable archiving just completely comment out the corresponding `archive:` section in your `.config/plotman/plotman.yaml`
