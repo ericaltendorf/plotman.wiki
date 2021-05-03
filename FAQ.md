@@ -18,6 +18,10 @@ No.  The Chia plotter does not support this.  Plotman's "suspend" function is on
 
 Plotman reports process state from the operating system via [psutil process status](https://psutil.readthedocs.io/en/latest/#process-status-constants).  The process state has nothing to do with Plotman, but is a negotiation between the Chia plotter process and your kernel.  Empirically many people observe phase 1 of plotting to spend a lot of time in sleep state, so this appears to be normal, but we have not investigated enough to explain why.
 
+## Why are my jobs using more memory than I specified?
+
+The memory settings are passed through to chia's `-b` option, which sizes the sorting buffer.  The process requires additional memory to do other additional things, so total memory tends to be larger than the option you set.
+
 ## Why is Plotman showing authentication errors?
 
 If you're using the archive functionality, Plotman will in the background attempt to connect to your remote archive destination to get free-space statistics and to transfer files.  For this to work, you need to set up ssh keys and rsyncd.  Without those set up, you'll see errors.
