@@ -64,7 +64,7 @@ on our `Plot Storage` machine and we only want plotman to archive to plots1 and 
 /mnt/subdir/plots2
 /mnt/usbthumbdrive
 ```
-and change the `path` variable to `/mnt/plots`
+and change the `path` variable to `/mnt/subdir`
 
 If you only have a single drive mounted for archiving (e.g. `/media/username/plots`) your path should not point to `/media/username/plots`, but rather to `/media/username`
 
