@@ -52,7 +52,22 @@ port = 12000                            # don't change this, plotman (as of vers
 The `path` variable represents a path where all your storage drives are mount. 
 So in our example in `/mnt` we have two drives mounted, namely `plots1` and `plots2`. 
 
-If you only have a single drive mounted (e.g. `/media/username/plots`) your path should be `/media/username`
+Plotman will use any drive with available space mounted inside the `path` (e.g. `/mnt`). So if you have drives there that you don't want to put your plots on, you should put your plot drives inside a subfolder. Let's say we have
+```
+/mnt/plots1
+/mnt/plots2
+/mnt/usbthumbdrive
+```
+on our `Plot Storage` machine and we only want plotman to archive to plots1 and plots2, but not usbthumbdrive. In that case we need to move our mount points like this
+```
+/mnt/subdir/plots1
+/mnt/subdir/plots2
+/mnt/usbthumbdrive
+```
+and change the `path` variable to `/mnt/plots`
+
+If you only have a single drive mounted for archiving (e.g. `/media/username/plots`) your path should not point to `/media/username/plots`, but rather to `/media/username`
+
 
 ### SSH configuration
 Make sure you configure ssh in a way that you can connect from your **Plotter** without having to use a password or keyfile passphrase.
