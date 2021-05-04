@@ -9,7 +9,7 @@ In order to set up archiving you need two machines:
 We will start by setting up the **Plot Storage** and then configure everything on the **Plotter**.
 
 ## 1) Plot Storage (remote machine) set up
-On your remote machine you need to make sure that all the storage drives are mounted, rsync daemon is running and SSH is set up to accept incoming connections from your **Plotter**.
+On your `Plot Storage` machine, make sure that all the storage drives are mounted, rsync daemon is running and SSH is set up to accept incoming connections from your **Plotter**.
 
 ### Mount drives
 Mount your drive's as you desire. 
@@ -20,7 +20,7 @@ In this tutorial the following mount points will be used:
 ```
 
 ### Set up rsync daemon (rsyncd)
-The remote machine should have the rsync daemon running and correctly configured. You can follow these steps in order to get that working:
+The `Plot Storage` machine needs the rsync daemon running and correctly configured using these steps:
 
 1) Install rsync (Ubuntu Server already comes with it installed)
 
