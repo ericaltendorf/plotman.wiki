@@ -29,9 +29,12 @@ The `Plot Storage` machine needs the rsync daemon running and correctly configur
 lock file = /var/run/rsync.lock
 log file = /var/log/rsyncd.log
 pid file = /var/run/rsyncd.pid
-port = 12000                            # don't change this, plotman (as of version 0.2) has the port hard coded
 
-[chia]                                  # rsync module name
+# don't change the port, plotman (as of version 0.2) has the port hard coded
+port = 12000
+
+# rsync module name
+[chia]
     path = /mnt                         # Path with your mounted drives
     comment = Chia
     uid = username                      # Use the username that you log into Ubuntu with or create a new one
