@@ -35,15 +35,21 @@ port = 12000
 
 # rsync module name
 [chia]
-    path = /mnt                         # Path with your mounted drives
+    # Path with your mounted drives
+    path = /mnt
     comment = Chia
-    uid = username                      # Use the username that you log into Ubuntu with or create a new one
-    gid = username                      # User group (by default same as username)
+    # Use the username that you log into Ubuntu with or create a new one
+    uid = username
+    # User group (by default same as username)
+    gid = username
     read only = no
     list = yes
-    #auth users = none                  # dont uncomment this, 
-    #secrets file = none                # plotman does not work with authentication
-    hosts allow = plotter.ip.address    # since we dont use auth only accept connections from plotter's ip
+    # dont uncomment this, 
+    #auth users = none
+    # plotman does not work with authentication
+    #secrets file = none
+    # since we dont use auth only accept connections from plotter's ip
+    hosts allow = plotter.ip.address
 ```
 
 3) Start rsync daemon by typing `sudo systemctl start rsync` 
