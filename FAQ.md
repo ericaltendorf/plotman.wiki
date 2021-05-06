@@ -1,3 +1,7 @@
+## Does plotman know when the disk is full and thus stop plotting to it?
+
+No, the only aspect of plotman that considers consults free space is archiving. Plotman assumes your ‘top’ and ‘dst’ drives will not fill up. 
+
 ## How do you reload the plotman config file?
 
 The configuration is parsed as a plotman command is launched. So if you are running `plotman interactive` when you change the config file, you'll have to `q` to quit and re-run `plotman interactive` to reflect any changes.
