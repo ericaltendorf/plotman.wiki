@@ -1,6 +1,6 @@
 ## Does plotman know when the disk is full and thus stop plotting to it?
 
-No, the only aspect of plotman that considers consults free space is archiving. Plotman assumes your ‘top’ and ‘dst’ drives will not fill up. 
+No, the only aspect of plotman that considers free space is the archiving stage. Plotman currently assumes your ‘top’ and ‘dst’ drives will not become full. If you have configured multiple destination drives then plotman will try to balance these to avoid bottlenecks but it will not stop triggering new plots because it is working on the assumption that you have archiving configured to ensure they are continually emptied or that you will manually free space. 
 
 ## How do you reload the plotman config file?
 
