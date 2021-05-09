@@ -1,6 +1,8 @@
 # Introduction
 Plotman's (optional) archiving feature can be used to move plots from your plotter's `dst` directories to a remote destination (plot storage).
 
+_Instructions and comments are based on Standard Ubuntu Server installation. Commands and file locations may differ for other Linux distributions._
+
 # Machine set up
 In order to set up archiving you need two machines:
 1) **Plot Storage**, a remote machine where all your plots should be sent to
