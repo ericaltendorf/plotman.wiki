@@ -29,3 +29,7 @@ The memory settings are passed through to chia's `-b` option, which sizes the so
 ## Why is Plotman showing authentication errors?
 
 If you're using the archive functionality, Plotman will in the background attempt to connect to your remote archive destination to get free-space statistics and to transfer files.  For this to work, you need to set up ssh keys and rsyncd.  Without those set up, you'll see errors.
+
+## Why do I see the error `No such file or directory 'chia'`, it was working before
+
+Assuming you have installed Chia via the "git install" method, plotman should be run in the same directory that chia is installed to, generally that is `chia-blockchain`. You should also activate the python virtual environment before running plotman (`. ./activate`). 
