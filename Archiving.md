@@ -26,7 +26,7 @@ The `Plot Storage` machine needs the rsync daemon running and correctly configur
 
 1) Install rsync (Ubuntu Server already comes with it installed)
 
-2) Create `etc/rsyncd.conf`:
+2) Create `/etc/rsyncd.conf`:
 ```
 lock file = /var/run/rsync.lock
 log file = /var/log/rsyncd.log
