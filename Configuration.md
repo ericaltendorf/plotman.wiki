@@ -18,7 +18,7 @@ This version is only applicable to https://github.com/ericaltendorf/plotman/pull
 
 The configuration of the archiving mode has changed significantly and existing configurations will not work.  While helpful for some, the use of rsync and rsyncd is certainly not applicable to all scenarios, especially local archival.  The new mechanism allows configuration of arbitrary scripts for both the identification of the available directories and their free space as well as the actual transfer command.  Configuration recipes for different use cases can be shared in the archival section of the wiki.  The following are two examples that will cover common cases.
 
-#### Remote rsyncd
+#### Local rsyncd
 
 ```yaml
         archive:
@@ -35,7 +35,7 @@ The configuration of the archiving mode has changed significantly and existing c
                  transfer_process_argument_prefix: "{site_root}"
 ```
 
-#### Local rsync
+#### Remote rsync
 
 ```yaml
         archive:
