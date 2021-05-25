@@ -18,9 +18,23 @@ Nothing, the existing plotting processes will continue.  Plotman is NOT plotting
 
 No.  The Chia plotter does not support this.  Plotman's "suspend" function is only a thin wrapper around the general operating system process-suspend functionality.  It is useful if you want to pause plotting processes (e.g., to clear up some disk space, temporarily reduce CPU or power consumption, etc.).
 
+## What is the meaning of `RUN`, `DSK`, `SLP` and `STP` in the `stat` (status) column?
+Plotman reports process state from the operating system via [psutil process status](https://psutil.readthedocs.io/en/latest/#process-status-constants).  The process state has nothing to do with Plotman, but is a negotiation between the Chia plotter process and your kernel.
+
+stat | psutil process status | Meaning
+--- | --- | ---
+RUN | psutil.STATUS_RUNNING | Process is currently running
+SLP | psutil.STATUS_SLEEPING | A process enters a Sleeping state when it needs resources that are not currently available. 
+DSK | psutil.STATUS_DISK_SLEEP | Process is waiting for read() or write() to/from a file descriptor return, process cannot be killed in this state
+STP | psutil.STATUS_STOPPED | Process was suspended for example by using `plotman suspend 0xplotid`
+
+The corresponding code can be found here: [job.py](https://github.com/ericaltendorf/plotman/blob/1876d4cbda73fb38584f95113a00f01af1e21704/src/plotman/job.py#L364)
+
+
+
 ## Why are my phase-1 plot jobs in state `SLP`?
 
-Plotman reports process state from the operating system via [psutil process status](https://psutil.readthedocs.io/en/latest/#process-status-constants).  The process state has nothing to do with Plotman, but is a negotiation between the Chia plotter process and your kernel.  Empirically many people observe phase 1 of plotting to spend a lot of time in sleep state, so this appears to be normal, but we have not investigated enough to explain why.
+Empirically many people observe phase 1 of plotting to spend a lot of time in sleep state, so this appears to be normal, but we have not investigated enough to explain why.
 
 ## Why are my jobs using more memory than I specified?
 
