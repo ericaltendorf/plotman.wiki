@@ -93,8 +93,7 @@ Update the archive section of your `plotman.yaml` ([Default Configuration File](
 ```
 archive:
         rsyncd_module: chia               # Module name specified in the Plot Storage's rsyncd.conf
-        rsyncd_path: /                    # Path to your storage drives RELATIVE to the rsyncd_module (and its path) in rsyncd.conf. 
-                                          # The [chia] module replaces /mnt based on this example.
+        rsyncd_path: /mnt                 # Path where your storage drives are mounted (same as in rsyncd.conf)
         rsyncd_bwlimit: 100000            # Bandwidth limit in KB/s
         rsyncd_host: plot.storage.ip      # IP address or hostname of your Plot Storage
         rsyncd_user: username             # Username that can ssh into your Plot Storage
