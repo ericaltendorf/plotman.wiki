@@ -10,46 +10,34 @@ Starting with v0.4, plotman will check for configuration file versions.  This wi
 
 ### `0` (< v0.4, implicit)
 
-This is the 'original' version used by .  Versioning was not actually implemented and therefor this version is implicitly defined and not actually present in the configuration file.
+This is the 'original' version used by plotman.  Versioning was not actually implemented and therefor this version is implicitly defined and not actually present in the configuration file.
 
 ### `1` (v0.4)
 
-This version is only applicable to https://github.com/ericaltendorf/plotman/pull/627.
+This version is only applicable to https://github.com/ericaltendorf/plotman/pull/627 for now.
 
-The configuration of the archiving mode has changed significantly and existing configurations will not work.  While helpful for some, the use of rsync and rsyncd is certainly not applicable to all scenarios, especially local archival.  The new mechanism allows configuration of arbitrary scripts for both the identification of the available directories and their free space as well as the actual transfer command.  Configuration recipes for different use cases can be shared in the archival section of the wiki.  The following are two examples that will cover common cases.
+The configuration of the archiving mode has changed significantly and existing configurations will not work.  While helpful for some, the use of rsync and rsyncd is certainly not applicable to all scenarios, especially local archival.  The new mechanism provides some builtin preset archival target definitions but also allows definition of arbitrary scripts for both the identification of the available directories and their free space as well as the actual transfer command.  
 
-#### Local rsyncd
-
-```yaml
-        archive:
-                 env:
-                         command: rsync
-                         site_root: /farm/sites
-                 disk_space_script: |
-                         #!/bin/bash
-                         df -BK | grep " ${site_root}/" | awk '{ gsub(/K$/,"",$4); print $6 ":" $4*1024 }'
-                 transfer_script: |
-                         #!/bin/bash
-                         "${command}" --skip-compress plot --remove-source-files --inplace "${source}" "${destination}"
-                 transfer_process_name: "{command}"
-                 transfer_process_argument_prefix: "{site_root}"
-```
-
-#### Remote rsync
+Presets are provided for both local rsync and remote rsyncd setups.  Note that the archival configuration section has moved to the top level and has been renamed for consistency.
 
 ```yaml
-        archive:
-                 env:
-                         command: rsync
-                         site_root: /farm/sites
-                         url_root: rsync://altendky@server:12000/sites
-                 disk_space_script: |
-                         #!/bin/bash
-                         ssh altendky@server "df -BK | grep \" ${site_root}/\" | awk '{ gsub(/K\$/,\"\",\$4); print \$6 \":\" \$4*1024 }'"
-                 transfer_script: |
-                         #!/bin/bash
-                         relative_path=$(realpath --relative-to="${site_root}" "${destination}")
-                         "${command}" --bwlimit=80000 --skip-compress plot --remove-source-files --inplace "${source}" "${url_root}/${relative_path}"
-                 transfer_process_name: "{command}"
-                 transfer_process_argument_prefix: "{url_root}"
+archiving:
+  target: rsyncd
+  index: 2
+  env:
+    command: rsync
+    site_root: /farm/sites
+    user: altendky
+    host: server
+    site: sites
 ```
+
+```yaml
+archiving:
+  target: local_rsync
+  index: 0
+  env:
+    site_root: /farm/sites
+```
+
+If you want to write your own target definitions you can read the presets as examples.  They are defined in [their own YAML file](https://github.com/altendky/plotman/blob/22ce23f7a97eb18cc67e7753063f022dad1c4c29/src/plotman/resources/target_definitions.yaml) but are exactly of the form you might write in your own configuration file.
