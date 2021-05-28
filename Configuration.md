@@ -23,7 +23,7 @@ Presets are provided for both local rsync and remote rsyncd setups.  Note that t
 ```yaml
 archiving:
   target: rsyncd
-  index: 2
+  index: 1
   env:
     command: rsync
     site_root: /farm/sites
