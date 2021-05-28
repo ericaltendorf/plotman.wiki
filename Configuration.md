@@ -29,6 +29,7 @@ archiving:
     site_root: /farm/sites
     user: altendky
     host: server
+    port: "12000"
     site: sites
 ```
 
