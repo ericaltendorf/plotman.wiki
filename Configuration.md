@@ -41,3 +41,7 @@ archiving:
     site_root: /farm/sites
 ```
 A complete list of the overrideable environment variables can be found in the [target definitions YAML file](https://github.com/altendky/plotman/blob/22ce23f7a97eb18cc67e7753063f022dad1c4c29/src/plotman/resources/target_definitions.yaml).  You should also refer to this file if you want to write your own target definitions by using the presets as examples. Additional presets can be added to the [target definition file](https://github.com/altendky/plotman/blob/22ce23f7a97eb18cc67e7753063f022dad1c4c29/src/plotman/resources/target_definitions.yaml) or to your own configuration file.
+
+Additional points to watch out for:
+* Directories should not end in a trailing slash
+* Ports (i.e. ssh_port & rsync_port must be contained in ""
