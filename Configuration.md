@@ -29,7 +29,7 @@ archiving:
     site_root: /farm/sites
     user: altendky
     host: server
-    port: "12000"
+    rsync_port: "12000"
     site: sites
 ```
 
@@ -40,5 +40,4 @@ archiving:
   env:
     site_root: /farm/sites
 ```
-
-If you want to write your own target definitions you can read the presets as examples.  They are defined in [their own YAML file](https://github.com/altendky/plotman/blob/22ce23f7a97eb18cc67e7753063f022dad1c4c29/src/plotman/resources/target_definitions.yaml) but are exactly of the form you might write in your own configuration file.
+A complete list of the overrideable environment variables can be found in the [target definitions YAML file](https://github.com/altendky/plotman/blob/22ce23f7a97eb18cc67e7753063f022dad1c4c29/src/plotman/resources/target_definitions.yaml).  You should also refer to this file if you want to write your own target definitions by using the presets as examples. Additional presets can be added to the [target definition file](https://github.com/altendky/plotman/blob/22ce23f7a97eb18cc67e7753063f022dad1c4c29/src/plotman/resources/target_definitions.yaml) or to your own configuration file.
