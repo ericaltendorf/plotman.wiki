@@ -25,11 +25,10 @@ archiving:
   target: rsyncd
   index: 1
   env:
-    command: rsync
     site_root: /farm/sites
     user: altendky
     host: server
-    rsync_port: "12000"
+    rsync_port: 12000
     site: sites
 ```
 
@@ -40,9 +39,7 @@ archiving:
   env:
     site_root: /farm/sites
 ```
-A complete list of the overrideable environment variables can be found in the [target definitions YAML file](https://github.com/altendky/plotman/blob/22ce23f7a97eb18cc67e7753063f022dad1c4c29/src/plotman/resources/target_definitions.yaml).  You should also refer to this file if you want to write your own target definitions by using the presets as examples. Additional presets can be added to the [target definition file](https://github.com/altendky/plotman/blob/22ce23f7a97eb18cc67e7753063f022dad1c4c29/src/plotman/resources/target_definitions.yaml) or to your own configuration file.
 
-Additional points to watch out for:
-* When migrating from the original configuration file to v1 it is easiest to regenerate the configuration using `plotman config generate` (after backing up your original configuration, of course) and migrate your settings manually ;
-* Directories should not end in a trailing slash ;
-* Ports (i.e. ssh_port & rsync_port must be contained in "" ;
+A complete list of the overrideable environment variables can be found in the [target definitions YAML file](https://github.com/altendky/plotman/blob/22ce23f7a97eb18cc67e7753063f022dad1c4c29/src/plotman/resources/target_definitions.yaml).  Variables with `null` values are required to be specified when using that target definition.  You should also refer to this file if you want to write your own target definitions by using the presets as examples. You can add your targets in your configuration file under `archiving:` `target_definitions:`.
+
+When migrating from the original configuration file to v1 you may prefer to backup your existing configuration, generate a new default configuration using `plotman config generate`, and then migrate your settings manually.
