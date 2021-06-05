@@ -14,7 +14,7 @@ This is the 'original' version used by plotman.  Versioning was not actually imp
 
 ### `1` (v0.4)
 
-This version is only applicable to https://github.com/ericaltendorf/plotman/pull/627 for now.
+This version is only applicable to https://github.com/ericaltendorf/plotman/tree/development for now.
 
 #### `directories:`
 
