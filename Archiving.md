@@ -7,7 +7,7 @@ Instructions and comments are based on standard Ubuntu Server installation.
 Commands and file locations may differ for other Linux distributions.
 
 A significantly reworked archival configuration is being developed.
-Presently it is only available in https://github.com/ericaltendorf/plotman/pull/627, but is close to being merged, further tested, and then released.
+Presently it is only available in https://github.com/ericaltendorf/plotman/tree/development, but is close to being merged, further tested, and then released.
 If you are using that then see https://gist.github.com/altendky/162700aac293ae72fdcb0e0fa4a33523 until it is merged here.
 
 # Machine set up
