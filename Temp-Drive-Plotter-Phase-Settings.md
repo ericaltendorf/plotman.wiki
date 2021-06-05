@@ -13,7 +13,7 @@ There are 3 parameters that will help you achieve this. But before learning thos
 | 1     | 3    | 12%        |
 | 1     | 4    | 20%        |
 | 1     | 5    | 28%        |
-| 1     | 6    | 26%        |
+| 1     | 6    | 36%        |
 | 1     | 7    | 42%        |
 | -     | -    | -          |
 | 2     | 1    | 43%        |
