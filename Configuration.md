@@ -14,8 +14,6 @@ This is the 'original' version used by plotman.  Versioning was not actually imp
 
 ### `1` (v0.4)
 
-This version is only applicable to https://github.com/ericaltendorf/plotman/tree/development for now.
-
 #### `directories:`
 
 The `log:` and `archive:` keys have been moved.  See below for their new locations and forms.
