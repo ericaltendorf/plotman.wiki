@@ -56,3 +56,7 @@ logging:
         transfers: /farm/logs/transfers
         application: /farm/logs/plotman.log
 ```
+
+### `2` (v0.5)
+
+Available in PRs and on the `development` branch.  Change descriptions will be added.
