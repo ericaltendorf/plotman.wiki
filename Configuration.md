@@ -59,4 +59,41 @@ logging:
 
 ### `2` (v0.5)
 
-Available in PRs and on the `development` branch.  Change descriptions will be added.
+Available in PRs and on the `development` branch.
+
+#### `plotting:`
+
+As more plotters become available it becomes necessary to support their parameter variations.
+The `plotting:` section is being restructured accordingly.
+Please note that if you want to plot for pools you must confirm that the plotter you choose supports this and that you configure it appropriately.
+
+Each plotter gets its own section for specific configuration settings.
+The `type:` field lets you pick which plotter plotman should launch, either `chia` or `madmax`.
+Despite only one being actively used, multiple plotter specific sections can be present in the configuration file at one time.
+Below is an example `plotting:` configuration section showing both plotters but telling plotman to use the original Chia Network plotter.
+
+The farmer and pool public keys are optional for the Chia Network plotter but are mandatory for the madMAx plotter.
+The other existing options from the `plotting:` group have moved inside the `chia:` group.
+
+```yaml
+plotting:
+        # Your public keys: farmer and pool - Required for madMAx, optional for chia with mnemonic.txt
+        # farmer_pk: ...
+        # pool_pk: ...
+
+        # If you enable Chia, plot in *parallel* with higher tmpdir_max_jobs and global_max_jobs
+        type: chia
+        chia:
+                # The stock plotter: https://github.com/Chia-Network/chia-blockchain
+                k: 32                # k-size of plot, leave at 32 most of the time
+                e: False             # Use -e plotting option
+                n_threads: 2         # Threads per job
+                n_buckets: 128       # Number of buckets to split data into
+                job_buffer: 3389     # Per job memory
+
+        # If you enable madMAx, plot in *sequence* with very low tmpdir_max_jobs and global_max_jobs
+        madmax:
+                # madMAx plotter: https://github.com/madMAx43v3r/chia-plotter
+                n_threads: 4          # Default is 4, crank up if you have many cores
+                n_buckets: 256        # Default is 256
+```
