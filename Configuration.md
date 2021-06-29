@@ -61,6 +61,10 @@ logging:
 
 Available in PRs and on the `development` branch.
 
+#### `directories:`
+
+`tmp_overrides` has been moved to `scheduling:`.
+
 #### `plotting:`
 
 As more plotters become available it becomes necessary to support their parameter variations.
@@ -96,4 +100,20 @@ plotting:
                 # madMAx plotter: https://github.com/madMAx43v3r/chia-plotter
                 n_threads: 4          # Default is 4, crank up if you have many cores
                 n_buckets: 256        # Default is 256
+```
+
+#### `scheduling:`
+
+`tmp_overrides` has been moved from `scheduling:`.
+Phase staggering can now be overridden per tmp directory.
+`tmpdir_stagger_phase_major`, `tmpdir_stagger_phase_minor`, and `tmpdir_stagger_phase_limit` can optionally be specified for each tmp directory.
+
+```yaml
+scheduling:
+        tmp_overrides:
+                "/mnt/tmp/00":
+                        tmpdir_stagger_phase_major: 1
+                        tmpdir_stagger_phase_minor: 5
+                        tmpdir_stagger_phase_limit: 1
+                        tmpdir_max_jobs: 5
 ```
