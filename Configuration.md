@@ -76,7 +76,7 @@ The `type:` field lets you pick which plotter plotman should launch, either `chi
 Despite only one being actively used, multiple plotter specific sections can be present in the configuration file at one time.
 Below is an example `plotting:` configuration section showing both plotters but telling plotman to use the original Chia Network plotter.
 
-The farmer and pool public keys are optional for the Chia Network plotter but are mandatory for the madMAx plotter.
+The farmer and either pool public keys or pool contract address are optional for the Chia Network plotter but are mandatory for the madMAx plotter.
 The other existing options from the `plotting:` group have moved inside the `chia:` group.
 
 ```yaml
