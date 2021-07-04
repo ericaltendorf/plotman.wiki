@@ -1,6 +1,7 @@
 ## Building
 
-Checkout the plotman project from github and review the settings in `build-docker-plotman.sh`.  At a minimum, the `DOCKER_REGISTRY` variable will need to be changed to point to your docker registry.
+Checkout the plotman project from github and review the settings in `build-docker-plotman.sh`.
+At a minimum, the `DOCKER_REGISTRY` variable will need to be changed to point to your docker registry.
 
 If used, this script will need to be run from the root directoy of the project so that the docker context is correct.
 
@@ -13,7 +14,7 @@ The samples assume that the following directories exists on the host and is owne
 - `${PLOTS_TMP_DIR}` (default: `/data/chia/tmp`)
 - `${LOGS_DIR}` (default: `/data/chia/logs`)
 
-The `plotman.yaml` (but default in `${HOME}/.config/plotman/`) needs to contain map directories to those defined in teh container, for example:
+The `plotman.yaml` (by default in `${HOME}/.config/plotman/`) needs to contain map directories to those defined in teh container, for example:
 
 ```yaml
 # Where to log.
