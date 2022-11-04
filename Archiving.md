@@ -241,6 +241,10 @@ To test if you set this up correctly type the following command on your **Plotte
 The command above should give you a list of all the mounted drives of your **Plot Storage**.
 If it doesn't, or if it asks for a password or a passphrase then SSH is not set up as required by plotman and archiving will not work.
 
+To tunnel rsync through ssh, rsync should have `-e ssh` or `--rsh ssh` in the rsync options:
+`rsync -Pe ssh testfile.test rsync://username@plot.storage.ip:12000/chia/plots1`
+`rsync -P --rsh ssh testfile.test rsync://username@plot.storage.ip:12000/chia/plots1`
+
 ## Make sure rsync works
 1) Create a testfile on your **Plotter** using `echo "testing" > testfile.test`
 2) Enter the following on your **Plotter**: `rsync -P testfile.test rsync://username@plot.storage.ip:12000/chia/plots1`
